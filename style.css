@@ -318,3 +318,88 @@ body {
         transform: scale(1.25);
     }
 }
+
+/* ===========================================
+   Додатковий блок: Рожевий клікер зі стікерами
+   =========================================== */
+.clicker-counter {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffc2e2;
+}
+
+.clicker-area {
+    height: 190px;
+    border-radius: 16px;
+    border: 1px dashed #ff99ce;
+    background: radial-gradient(circle at center, #3b173c 0%, #190d20 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clicker-btn {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 3px solid #ffb3d9;
+    background: linear-gradient(145deg, #ff85c0, #c94b8c);
+    box-shadow: 0 0 20px rgba(255, 120, 190, 0.55);
+    font-size: 46px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.clicker-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 28px rgba(255, 150, 210, 0.85);
+}
+
+.clicker-btn.is-clicked {
+    animation: clickBounce 0.35s ease;
+}
+
+.flying-sticker {
+    position: absolute;
+    font-size: 26px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 3;
+    filter: drop-shadow(0 0 6px rgba(255, 160, 215, 0.8));
+    animation: stickerPop 0.85s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes clickBounce {
+    0% {
+        transform: scale(1);
+    }
+    35% {
+        transform: scale(0.8) rotate(-8deg);
+    }
+    70% {
+        transform: scale(1.18) rotate(6deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes stickerPop {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));
+    }
+}
