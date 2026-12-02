@@ -3,61 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cutecore & Jirai Kei CSS Анімація</title>
+    <title>Твори своє майбутнє! — Смайлик-клікер</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="wrapper">
-        <!-- Завдання 1. Анімований смайлик -->
-        <section class="scene jirai-card">
-            <h2>🎀 Мій анімований смайлик 🖤</h2>
-            <div class="smile">🧸</div>
-        </section>
+    <div class="outer-frame">
+        <div class="inner-card">
+            <div class="top-bar">
+                <div class="score-pill">
+                    <span>Кліків:</span>
+                    <strong id="clickCount">0</strong>
+                </div>
 
-        <!-- Завдання 2. Рухомий об'єкт -->
-        <section class="scene jirai-card">
-            <h2>🌙 Політ у нічне небо 🖤</h2>
-            <div class="space">
-                <div class="rocket">🦋</div>
-            </div>
-        </section>
-
-        <!-- Завдання 3. Рекламний банер з анімацією -->
-        <section class="scene jirai-card">
-            <div class="banner">
-                <h2 class="title">Твори своє майбутнє! 🎀</h2>
-                <p class="description">
-                    Навчайся. Досліджуй. Створюй. 🖤✨
-                </p>
-                <div class="banner-button">
-                    Долучайся! 🩹
+                <div class="controls-right">
+                    <button id="soundToggleBtn" class="mini-btn" title="Увімкнути / вимкнути звук іграшки">
+                        🔊 Звук: УВІМК
+                    </button>
+                    <button id="resetBtn" class="mini-btn" title="Скинути лічильник">
+                        ↺
+                    </button>
                 </div>
             </div>
-        </section>
 
-        <!-- Завдання 4. Анімована погодна сцена -->
-        <section class="scene jirai-card">
-            <h2>🌧️ Погода за вікном 🖤</h2>
-            <div class="weather">
-                <div class="sun">🌙</div>
-                <div class="cloud">☁️</div>
-                <div class="rain rain1">💧</div>
-                <div class="rain rain2">💧</div>
-                <div class="rain rain3">💧</div>
-            </div>
-        </section>
+            <header class="hero-header">
+                <h1>Твори своє майбутнє! 🎀</h1>
+                <p class="subtitle">Навчайся. Досліджуй. Створюй. 🖤✨</p>
+            </header>
 
-        <!-- Творче додаткове завдання. Моя власна GIF-історія -->
-        <section class="scene jirai-card">
-            <h2>🥀 Опівнічний чай та бантик 🎀</h2>
-            <p class="story-caption">Наведи курсор на сцену, щоб побачити магію ✨</p>
-            <div class="story-stage">
-                <div class="ribbon">🎀</div>
-                <div class="cup">🍵</div>
-                <div class="steam steam1">✨</div>
-                <div class="steam steam2">🖤</div>
+            <!-- Центральна зона клікера -->
+            <div class="clicker-stage" id="clickerStage">
+                <div class="glow-ring"></div>
+                <button id="smileyBtn" class="smiley-btn" aria-label="Клікнути по смайлику">
+                    <span id="currentSmiley">🧸</span>
+                </button>
+                <div id="particlesLayer" class="particles-layer"></div>
             </div>
-        </section>
-    </main>
+
+            <!-- Вибір смайлика -->
+            <div class="smiley-switcher">
+                <span class="switcher-label">Обери героя:</span>
+                <button class="emoji-pick active" data-emoji="🧸">🧸</button>
+                <button class="emoji-pick" data-emoji="🩷">🩷</button>
+                <button class="emoji-pick" data-emoji="🎀">🎀</button>
+                <button class="emoji-pick" data-emoji="🐱">🐱</button>
+                <button class="emoji-pick" data-emoji="🐰">🐰</button>
+                <button class="emoji-pick" data-emoji="✨">✨</button>
+            </div>
+
+            <div class="bottom-cta">
+                <button id="ctaActionBtn" class="cta-pill">
+                    Долучайся! 🩹
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
